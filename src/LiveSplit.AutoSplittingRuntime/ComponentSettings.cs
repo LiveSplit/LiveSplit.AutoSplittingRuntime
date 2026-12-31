@@ -87,8 +87,20 @@ public partial class ComponentSettings : UserControl
         undoSplit = model.UndoSplit;
         reset = model.Reset;
         setGameTime = (ticks) => model.CurrentState.SetGameTime(new TimeSpan(ticks));
-        pauseGameTime = () => model.CurrentState.IsGameTimePaused = true;
-        resumeGameTime = () => model.CurrentState.IsGameTimePaused = false;
+        pauseGameTime = () =>
+        {
+            if (model.CurrentState.CurrentPhase != TimerPhase.NotRunning)
+            {
+                model.CurrentState.IsGameTimePaused = true;
+            }
+        };
+        resumeGameTime = () =>
+        {
+            if (model.CurrentState.CurrentPhase != TimerPhase.NotRunning)
+            {
+                model.CurrentState.IsGameTimePaused = false;
+            }
+        };
         setCustomVariable = (namePtr, nameLen, valuePtr, valueLen) =>
         {
             string name = ASRString.FromPtrLen(namePtr, nameLen);
